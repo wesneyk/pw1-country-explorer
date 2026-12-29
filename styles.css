@@ -1,0 +1,273 @@
+/* Shared values: change a colour or a spacing step here and it updates everywhere */
+:root {
+  --color-text: #222;
+  --color-bg: #fff;
+  --color-accent: #2a6f97;
+  --color-accent-dark: #1d4f6c;
+  --color-border: #ccc;
+  --color-soft: #eef4f8;
+  --color-focus: #b45309;
+  --color-required: #a4161a;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 32px;
+  --radius: 4px;
+}
+
+/* Box model: every element inherits border-box from html */
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Base styles are for narrow screens; wider screens are handled by the media queries at the end */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.table-wrap:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Header and navigation */
+header {
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: var(--space-m);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+nav a {
+  display: block;
+  padding: 10px var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: var(--color-soft);
+}
+
+nav a[aria-current="page"] {
+  font-weight: bold;
+  color: #fff;
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Table: the wrapper scrolls sideways so the page itself never does */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-hint {
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+caption {
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: var(--space-s);
+}
+
+th,
+td {
+  border: 1px solid var(--color-border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: #fff;
+  background-color: var(--color-accent);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-soft);
+}
+
+/* Gallery: one column on phones, more columns in the media queries */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+figcaption {
+  margin-top: var(--space-s);
+  font-size: 0.9rem;
+}
+
+/* Download link */
+.download-link {
+  display: inline-block;
+  padding: 12px var(--space-m);
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.download-link:hover {
+  color: #fff;
+  background-color: var(--color-accent);
+}
+
+/* Form */
+.form-note {
+  padding: var(--space-s) var(--space-m);
+  background-color: var(--color-soft);
+  border-left: 4px solid var(--color-accent);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-m);
+  padding: var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 var(--space-s);
+  font-weight: bold;
+}
+
+.form-field label {
+  display: block;
+  font-weight: bold;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  max-width: 32em;
+  padding: var(--space-s);
+  font: inherit;
+  border: 1px solid #767676;
+  border-radius: var(--radius);
+}
+
+.required {
+  color: var(--color-required);
+  font-weight: normal;
+}
+
+.choice-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: var(--space-m);
+}
+
+button {
+  min-height: 44px;
+  padding: var(--space-s) var(--space-l);
+  font: inherit;
+  font-weight: bold;
+  color: #fff;
+  background-color: var(--color-accent);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--color-accent-dark);
+}
+
+footer {
+  margin-top: var(--space-l);
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* From 600px the menu fits on one line, the gallery gets two columns
+   and the table is wide enough, so the scroll hint is not needed */
+@media (min-width: 600px) {
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .table-hint {
+    display: none;
+  }
+}
+
+/* From 900px there is room for three gallery columns and roomier table cells */
+@media (min-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  th,
+  td {
+    padding: 8px 12px;
+  }
+}

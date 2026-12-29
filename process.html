@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process - My Country Explorer</title>
+  <meta name="description" content="About the author, the site structure, how the site was built, and a feedback form.">
+  <meta name="author" content="Najaf Aliyev">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Process</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="countries.html">Countries</a></li>
+        <li><a href="trip-planning.html">Trip planning</a></li>
+        <li><a href="process.html" aria-current="page">Process</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>About this site</h2>
+      <p>
+        My Country Explorer was created by Najaf Aliyev as a personal project
+        to practise hand-written HTML and CSS. The goal is a simple,
+        readable and accessible guide to a few countries.
+      </p>
+    </section>
+
+    <section>
+      <h2>Site map</h2>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="countries.html">Countries</a>
+          <ul>
+            <li>Key facts table</li>
+            <li>Photo gallery</li>
+          </ul>
+        </li>
+        <li><a href="trip-planning.html">Trip planning</a>
+          <ul>
+            <li>Steps to plan a trip</li>
+            <li>What to pack</li>
+          </ul>
+        </li>
+        <li><a href="process.html">Process</a>
+          <ul>
+            <li>About this site</li>
+            <li>How it was built</li>
+            <li>Development report (PDF download)</li>
+            <li>Feedback form</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How it was built</h2>
+      <ol>
+        <li>Chose the topic and sketched the four pages.</li>
+        <li>Created the folder structure and the HTML skeleton.</li>
+        <li>Wrote the content: table, gallery, lists and form.</li>
+        <li>Added the CSS: layout, typography and responsive rules.</li>
+        <li>Checked accessibility and validated the HTML and CSS.</li>
+      </ol>
+      <p>Tools used:</p>
+      <ul>
+        <li>Visual Studio Code</li>
+        <li>Google Chrome and Microsoft Edge with their DevTools</li>
+        <li>W3C Markup Validator and CSS Validator</li>
+        <li>Claude, an AI assistant by Anthropic (see the AI declaration in the report)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Development report</h2>
+      <p>
+        The report describes the goal of the site, the main HTML and CSS decisions,
+        the problems found with DevTools and the results of validation and testing.
+      </p>
+      <p>
+        <a class="download-link" href="../documents/development-report.pdf" download>Download the development report (PDF, 4 pages, 593 KB)</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>Feedback</h2>
+      <p class="form-note">
+        This is a practice form: it does not send or store anything.
+        Fields marked <strong>(required)</strong> must be filled in.
+      </p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Tell me what you think</legend>
+
+          <p class="form-field">
+            <label for="name">Your name <span class="required">(required)</span></label>
+            <input type="text" id="name" name="name" autocomplete="off" required>
+          </p>
+
+          <p class="form-field">
+            <label for="email">Email <span class="required">(required)</span></label>
+            <input type="email" id="email" name="email" autocomplete="off" required>
+          </p>
+
+          <p class="form-field">
+            <label for="next-country">Which country should I add next?</label>
+            <select id="next-country" name="next-country">
+              <option value="spain">Spain</option>
+              <option value="mexico">Mexico</option>
+              <option value="india">India</option>
+              <option value="norway">Norway</option>
+              <option value="other">Other</option>
+            </select>
+          </p>
+
+          <fieldset class="choice-group">
+            <legend>How useful was this site? <span class="required">(required)</span></legend>
+            <label><input type="radio" name="rating" value="1" required> 1</label>
+            <label><input type="radio" name="rating" value="2"> 2</label>
+            <label><input type="radio" name="rating" value="3"> 3</label>
+            <label><input type="radio" name="rating" value="4"> 4</label>
+            <label><input type="radio" name="rating" value="5"> 5</label>
+          </fieldset>
+
+          <p class="form-field">
+            <label for="comment">Comment</label>
+            <textarea id="comment" name="comment" rows="5"></textarea>
+          </p>
+
+          <p>
+            <button type="submit">Send feedback</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Najaf Aliyev. All rights reserved.</p>
+  </footer>
+</body>
+</html>
