@@ -271,3 +271,22 @@ footer {
     padding: 8px 12px;
   }
 }
+
+/* Dark theme: theme.js adds the class "dark" to body */
+.dark {
+  color-scheme: dark;
+  --color-text: #eee;
+  --color-bg: #1b1f24;
+  --color-border: #555;
+  --color-soft: #2a333c;
+  --color-focus: #ffb454;
+  --color-required: #ffb3b3;
+}
+
+.dark a {
+  color: #8ec9ee;
+}
+
+#theme-button {
+  margin-top: var(--space-m);
+}
